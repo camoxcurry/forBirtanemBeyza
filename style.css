@@ -1,0 +1,217 @@
+:root {
+  --burgundy: #581845;
+  --burgundy-dark: #3b0d2e;
+  --purple: #7b2cbf;
+  --purple-light: #9d4edd;
+  --brown: #4a2c18;
+  --brown-dark: #2f1a0d;
+  --cream: #f7efe8;
+  --tan: #d8c3b0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(123, 44, 191, 0.35), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(88, 24, 69, 0.55), transparent 45%),
+    linear-gradient(135deg, var(--brown-dark), var(--burgundy-dark), #1e101c);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.stage {
+  width: 100%;
+  max-width: 680px;
+}
+
+.card {
+  background: linear-gradient(160deg, rgba(74, 44, 24, 0.92), rgba(59, 13, 46, 0.94));
+  border: 2px solid rgba(157, 78, 221, 0.45);
+  border-radius: 26px;
+  padding: 32px 28px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--purple);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(123, 44, 191, 0.45);
+  transform: rotate(-1.5deg);
+}
+
+.question {
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  line-height: 1.3;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+.hint {
+  font-size: 0.92rem;
+  color: var(--tan);
+  margin-bottom: 24px;
+}
+
+.arena {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: rgba(47, 26, 13, 0.65);
+  border: 2px dashed rgba(216, 195, 176, 0.28);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 13px 22px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition:
+    top 0.16s ease-out,
+    left 0.16s ease-out,
+    transform 0.15s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.btn:not(.btn-static) {
+  position: absolute;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-right {
+  background: linear-gradient(135deg, var(--purple-light), var(--purple));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(157, 78, 221, 0.35);
+}
+
+.btn-right:hover {
+  box-shadow: 0 10px 26px rgba(157, 78, 221, 0.55);
+}
+
+.btn-wrong {
+  background: linear-gradient(135deg, var(--burgundy), var(--brown));
+  color: var(--cream);
+  border: 1px solid rgba(216, 195, 176, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.final-box {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(47, 26, 13, 0.72);
+  border: 1px solid rgba(216, 195, 176, 0.3);
+}
+
+.final-box h2 {
+  margin-bottom: 10px;
+  color: #e0aaff;
+}
+
+.final-box p {
+  margin-bottom: 18px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.letter-body {
+  max-height: 52vh;
+  overflow-y: auto;
+  text-align: left;
+  padding: 16px 18px;
+  margin: 14px 0 20px;
+  background: rgba(30, 16, 28, 0.55);
+  border: 1px solid rgba(157, 78, 221, 0.3);
+  border-radius: 14px;
+  line-height: 1.7;
+  font-size: 0.98rem;
+  word-break: break-word;
+}
+
+.letter-body p {
+  margin-bottom: 14px;
+  color: var(--cream);
+}
+
+.letter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-ending {
+  color: #e0aaff !important;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 18px;
+}
+
+.letter-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.letter-body::-webkit-scrollbar-track {
+  background: rgba(47, 26, 13, 0.6);
+  border-radius: 8px;
+}
+
+.letter-body::-webkit-scrollbar-thumb {
+  background: var(--purple);
+  border-radius: 8px;
+}
+
+.status-msg {
+  margin-top: 18px;
+  min-height: 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e0aaff;
+}
+
+.shake {
+  animation: wiggle 0.32s ease;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-8px) rotate(-1deg); }
+  75% { transform: translateX(8px) rotate(1deg); }
+}
